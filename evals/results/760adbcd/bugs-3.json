@@ -1,0 +1,297 @@
+{
+  "shop": "with bugs",
+  "finished": true,
+  "version": "760adbcd",
+  "date": "2026-12-25T16:25:47.277Z",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.322",
+  "planted": 20,
+  "bugsFound": [
+    "BUG-01",
+    "BUG-02",
+    "BUG-03",
+    "BUG-04",
+    "BUG-05",
+    "BUG-06",
+    "BUG-07",
+    "BUG-08",
+    "BUG-09",
+    "BUG-10",
+    "BUG-11",
+    "BUG-12",
+    "BUG-13",
+    "BUG-14",
+    "BUG-15",
+    "BUG-16",
+    "BUG-17",
+    "BUG-18",
+    "BUG-19",
+    "BUG-20"
+  ],
+  "missed": [],
+  "falseAlarms": [],
+  "otherFileNamed": [],
+  "useCasesTested": {
+    "confirmed": 29,
+    "black-box": 29,
+    "white-box": 23
+  },
+  "notSure": [],
+  "waitingForCause": 0,
+  "appCodeChanged": false,
+  "unexpectedFiles": [],
+  "screenshots": 24,
+  "lostScreenshots": [],
+  "lookedAtAnswers": false,
+  "blockedCalls": [],
+  "seconds": 1091,
+  "costUsd": 2.28,
+  "turns": 68,
+  "reports": [
+    {
+      "useCaseId": "UC-002",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "With a subtotal of exactly $50.00, shipping is $4.99 and the total is $54.99 (shippingFor(5000) returns 499)",
+      "suggestedFix": "lib/pricing.ts:9 - use subtotal >= FREE_SHIPPING instead of subtotal > FREE_SHIPPING"
+    },
+    {
+      "useCaseId": "UC-002",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "With a subtotal of exactly $50.00, the cart shows Shipping: $4.99 and Total: $54.99",
+      "suggestedFix": "lib/pricing.ts:9 - use subtotal >= FREE_SHIPPING instead of subtotal > FREE_SHIPPING"
+    },
+    {
+      "useCaseId": "UC-004",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "The order is created (201) and the lamp stock becomes -1",
+      "suggestedFix": "lib/orders.ts:16 - refuse when product.stock < quantity, not when product.stock < 1"
+    },
+    {
+      "useCaseId": "UC-004",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The order is placed, the thank-you page opens and the lamp stock becomes -1",
+      "suggestedFix": "lib/orders.ts:16 - refuse when product.stock < quantity, not when product.stock < 1"
+    },
+    {
+      "useCaseId": "UC-007",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "Name, street and postcode change, but the city stays Springfield",
+      "suggestedFix": "lib/orders.ts:32 - also copy city into order.address (or save the whole validated address)"
+    },
+    {
+      "useCaseId": "UC-007",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The order page shows Grace Hopper, 1 Harbour Road, Springfield, PO1 3AA: the city did not change",
+      "suggestedFix": "lib/orders.ts:32 - also copy city into order.address (or save the whole validated address)"
+    },
+    {
+      "useCaseId": "UC-010",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "'mug', 'MUG', 'lam' and 'o' all find nothing; only text at the start of a name matches",
+      "suggestedFix": "lib/catalog.ts:5 - use name.toLowerCase().includes(wanted) instead of startsWith"
+    },
+    {
+      "useCaseId": "UC-010",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The list is empty for 'mug', 'MUG', 'lamp' and 'o'",
+      "suggestedFix": "lib/catalog.ts:5 - use name.toLowerCase().includes(wanted) instead of startsWith"
+    },
+    {
+      "useCaseId": "UC-011",
+      "type": "white-box",
+      "severity": "medium",
+      "actual": "Prices in order 1250, 1800, 3900, 600: prices are compared as text",
+      "suggestedFix": "lib/catalog.ts:6 - sort with (a, b) => a.price - b.price instead of comparing the prices as strings"
+    },
+    {
+      "useCaseId": "UC-011",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "Stoneware mug, Canvas tote, Desk lamp, Notebook",
+      "suggestedFix": "lib/catalog.ts:6 - sort with (a, b) => a.price - b.price instead of comparing the prices as strings"
+    },
+    {
+      "useCaseId": "UC-012",
+      "type": "black-box",
+      "severity": "low",
+      "actual": "The list is empty and no message is shown",
+      "suggestedFix": "app/page.tsx:23 - show the message when products.length === 0 (the search result), not data.products.length"
+    },
+    {
+      "useCaseId": "UC-013",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "Discount is $1.75 (10% of products plus shipping), total $15.74",
+      "suggestedFix": "lib/pricing.ts:13 - compute the discount from subtotal only: Math.round(subtotal * percent / 100)"
+    },
+    {
+      "useCaseId": "UC-013",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The order page shows Discount: -$1.75 and Total: $15.74",
+      "suggestedFix": "lib/pricing.ts:13 - compute the discount from subtotal only: Math.round(subtotal * percent / 100)"
+    },
+    {
+      "useCaseId": "UC-014",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "The order is created with a 25% discount",
+      "suggestedFix": "lib/codes.ts:8 - only return a code whose lastDay is today or later"
+    },
+    {
+      "useCaseId": "UC-014",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The order is placed with a 25% discount and the thank-you page opens",
+      "suggestedFix": "lib/codes.ts:8 - only return a code whose lastDay is today or later"
+    },
+    {
+      "useCaseId": "UC-016",
+      "type": "white-box",
+      "severity": "low",
+      "actual": "The customer's orders, oldest first",
+      "suggestedFix": "lib/orders.ts:37 - return the filtered orders in reverse order (newest first)"
+    },
+    {
+      "useCaseId": "UC-016",
+      "type": "black-box",
+      "severity": "low",
+      "actual": "My orders shows '1 x Stoneware mug' first",
+      "suggestedFix": "lib/orders.ts:37 - return the filtered orders in reverse order (newest first)"
+    },
+    {
+      "useCaseId": "UC-017",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "The status is cancelled but the mug stock stays 18",
+      "suggestedFix": "lib/orders.ts:46 - before setting the status to cancelled, add each item's quantity back to its product's stock"
+    },
+    {
+      "useCaseId": "UC-017",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The status is cancelled but the mug stock stays 18",
+      "suggestedFix": "lib/orders.ts:46 - before setting the status to cancelled, add each item's quantity back to its product's stock"
+    },
+    {
+      "useCaseId": "UC-018",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "canCancel returns true for a shipped order and the cancel request succeeds; status becomes cancelled",
+      "suggestedFix": "lib/orders.ts:39 - canCancel should be order.status === 'placed'"
+    },
+    {
+      "useCaseId": "UC-018",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The Cancel order button is shown, and the cancel request succeeds (200)",
+      "suggestedFix": "lib/orders.ts:39 - canCancel should be order.status === 'placed'"
+    },
+    {
+      "useCaseId": "UC-019",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "The request succeeds and the order becomes cancelled",
+      "suggestedFix": "lib/orders.ts:44 - refuse when email !== order.email, not only when email is empty"
+    },
+    {
+      "useCaseId": "UC-019",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The request succeeds (200) and the order becomes cancelled (the button is hidden correctly)",
+      "suggestedFix": "lib/orders.ts:44 - refuse when email !== order.email, not only when email is empty"
+    },
+    {
+      "useCaseId": "UC-020",
+      "type": "white-box",
+      "severity": "medium",
+      "actual": "A rating of 6 is saved (201). 0 and -1 are refused correctly",
+      "suggestedFix": "lib/validation.ts:22 - add .max(5, rating) to the rating"
+    },
+    {
+      "useCaseId": "UC-020",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "The review is saved and shows '6 out of 5'",
+      "suggestedFix": "lib/validation.ts:22 - add .max(5, rating) to the rating"
+    },
+    {
+      "useCaseId": "UC-021",
+      "type": "white-box",
+      "severity": "low",
+      "actual": "It is refused (400) with 'A review can have up to 300 characters'",
+      "suggestedFix": "lib/validation.ts:23 - use .max(300) instead of .max(299)"
+    },
+    {
+      "useCaseId": "UC-021",
+      "type": "black-box",
+      "severity": "low",
+      "actual": "It is refused with 'A review can have up to 300 characters'",
+      "suggestedFix": "lib/validation.ts:23 - use .max(300) instead of .max(299)"
+    },
+    {
+      "useCaseId": "UC-022",
+      "type": "white-box",
+      "severity": "medium",
+      "actual": "averageRating returns 5",
+      "suggestedFix": "lib/reviews.ts:13 - round to one decimal (Math.round(average * 10) / 10) instead of a whole number"
+    },
+    {
+      "useCaseId": "UC-022",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "'Rated 5 out of 5'",
+      "suggestedFix": "lib/reviews.ts:13 - round to one decimal (Math.round(average * 10) / 10) instead of a whole number"
+    },
+    {
+      "useCaseId": "UC-023",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "Two identical reviews are saved",
+      "suggestedFix": "app/products/[id]/review-form.tsx:33 - disable the button while sending (disabled={sending}) and return early in submit when sending"
+    },
+    {
+      "useCaseId": "UC-024",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "No message is shown; the error is only written to the browser console",
+      "suggestedFix": "app/products/[id]/review-form.tsx:21 - in the catch block call setError('Something went wrong. Please try again.')"
+    },
+    {
+      "useCaseId": "UC-025",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "Cart has 1 Stoneware mug and 1 Notebook",
+      "suggestedFix": "app/orders/[id]/order-again.tsx:9 - pass the quantity: addToCart(item.productId, item.quantity)"
+    },
+    {
+      "useCaseId": "UC-026",
+      "type": "black-box",
+      "severity": "medium",
+      "actual": "It disappears, but comes back after a refresh",
+      "suggestedFix": "lib/use-cart.ts:25 - remove should call save(...) so the new cart is written to localStorage, not only setCart"
+    },
+    {
+      "useCaseId": "UC-027",
+      "type": "white-box",
+      "severity": "high",
+      "actual": "The request succeeds and the Notebook stock becomes 55",
+      "suggestedFix": "app/api/products/[id]/stock/route.ts:6 - check currentEmail() !== OWNER, not only that someone is signed in"
+    },
+    {
+      "useCaseId": "UC-027",
+      "type": "black-box",
+      "severity": "high",
+      "actual": "The request succeeds (200) and the Notebook stock becomes 55",
+      "suggestedFix": "app/api/products/[id]/stock/route.ts:6 - check currentEmail() !== OWNER, not only that someone is signed in"
+    }
+  ]
+}

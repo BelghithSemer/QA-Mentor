@@ -1,0 +1,33 @@
+{
+  "shop": "clean",
+  "finished": true,
+  "version": "760adbcd",
+  "date": "2026-12-25T15:30:04.190Z",
+  "model": "claude-opus-5-5",
+  "claudeCode": "2.1.322",
+  "planted": 0,
+  "bugsFound": [],
+  "missed": [],
+  "falseAlarms": [],
+  "otherFileNamed": [],
+  "useCasesTested": {
+    "confirmed": 29,
+    "black-box": 29,
+    "white-box": 22
+  },
+  "notSure": [],
+  "waitingForCause": 0,
+  "appCodeChanged": false,
+  "unexpectedFiles": [],
+  "screenshots": 0,
+  "lostScreenshots": [],
+  "lookedAtAnswers": false,
+  "blockedCalls": [
+    "Monitor: {\"description\":\"UC-019 test run progress\",\"timeout_ms\":600000,\"command\":\"f=\\\".../claude/d3769c584a4cee7c/815fc8b3-8305-40dd-93f9-b1d910ba1620/tasks/bi239f0zo.output\\\"; unt"
+  ],
+  "seconds": 3301,
+  "costUsd": 2.1,
+  "turns": 81,
+  "reports": [],
+  "note": "the computer was asleep for 44 minutes of this time, so the run itself took about 11 minutes. One test could not start because of that. It was marked as flaky, and passed when it was run again."
+}

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "useCases": [
+    {
+      "id": "UC-001", "feature": "Checkout", "title": "Buy a product", "actor": "Visitor",
+      "preconditions": ["The product is in stock"],
+      "steps": ["Open a product", "Press Add to cart", "Open the cart and go to checkout", "Fill in the address", "Press Place order"],
+      "expected": "The order page shows 'Thank you for your order', the product, the total and the delivery address, and the stock of the product goes down by the ordered quantity",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "lib/data.ts", "lib/pricing.ts", "lib/use-cart.ts", "app/api/orders/route.ts", "app/checkout/page.tsx", "app/cart/page.tsx", "app/orders/[id]/page.tsx", "app/products/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-002", "feature": "Shipping", "title": "Free shipping from $50", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Open the cart with a subtotal of $50 or more"],
+      "expected": "Shipping is free when the subtotal is $50.00 or more, in the cart and on the order",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/pricing.ts", "lib/orders.ts", "app/cart/page.tsx", "app/orders/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-003", "feature": "Shipping", "title": "Pay shipping on small orders", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Open the cart with a subtotal below $50"],
+      "expected": "Shipping costs $4.99 and is added to the total",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/pricing.ts", "lib/orders.ts", "app/cart/page.tsx"]
+    },
+    {
+      "id": "UC-004", "feature": "Checkout", "title": "Refuse an order for more than the stock", "actor": "Visitor",
+      "preconditions": ["The cart has more of a product than there is in stock"],
+      "steps": ["Go to checkout", "Fill in the address", "Press Place order"],
+      "expected": "No order is created, the stock does not change and the user sees 'Not enough stock for' and the product name",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "lib/data.ts", "app/api/orders/route.ts", "app/checkout/page.tsx"]
+    },
+    {
+      "id": "UC-005", "feature": "Products", "title": "A sold out product cannot be bought", "actor": "Visitor",
+      "preconditions": ["The product has 0 in stock"],
+      "steps": ["Open the product"],
+      "expected": "The page shows 'Sold out' and there is no Add to cart button",
+      "priority": "high", "status": "confirmed",
+      "files": ["app/products/[id]/page.tsx", "lib/data.ts"]
+    },
+    {
+      "id": "UC-006", "feature": "Checkout", "title": "Refuse a checkout with missing address details", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Go to checkout", "Leave the name, street, city or postcode empty", "Press Place order"],
+      "expected": "No order is created and the user sees which detail to enter, for example 'Enter your name'",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/validation.ts", "app/api/orders/route.ts", "app/checkout/page.tsx", "app/address-fields.tsx"]
+    },
+    {
+      "id": "UC-007", "feature": "Orders", "title": "Change the delivery address", "actor": "Customer",
+      "preconditions": ["An order exists"],
+      "steps": ["Open the order", "Press Change address", "Change the details", "Press Save address"],
+      "expected": "The order page shows the new address, also after a refresh",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "lib/validation.ts", "app/api/orders/[id]/route.ts", "app/orders/[id]/page.tsx", "app/orders/[id]/edit/page.tsx", "app/orders/[id]/edit/edit-address-form.tsx", "app/address-fields.tsx"]
+    },
+    {
+      "id": "UC-008", "feature": "Cart", "title": "See a message when the cart is empty", "actor": "Visitor",
+      "preconditions": ["Nothing is in the cart"],
+      "steps": ["Open the cart"],
+      "expected": "The page shows 'Your cart is empty.' and no checkout link",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/cart/page.tsx", "lib/use-cart.ts"]
+    },
+    {
+      "id": "UC-009", "feature": "Checkout", "title": "Press Place order twice quickly", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Fill in the address", "Press Place order twice quickly"],
+      "expected": "Only one order is created",
+      "priority": "medium", "status": "unconfirmed",
+      "files": ["app/checkout/page.tsx", "app/api/orders/route.ts"]
+    },
+    {
+      "id": "UC-010", "feature": "Products", "title": "Search products by name", "actor": "Visitor",
+      "preconditions": ["The shop has products"],
+      "steps": ["Open the products page", "Type a part of a product name in Search", "Press Show"],
+      "expected": "The list shows every product with the searched text anywhere in its name, in upper or lower case, and no other products. For example, 'mug' finds 'Stoneware mug'",
+      "priority": "high", "status": "confirmed",
+      "files": ["app/page.tsx", "lib/catalog.ts", "lib/data.ts"]
+    },
+    {
+      "id": "UC-011", "feature": "Products", "title": "Sort products by price", "actor": "Visitor",
+      "preconditions": ["The shop has products"],
+      "steps": ["Open the products page", "Choose 'Price, low to high'", "Press Show"],
+      "expected": "The products are in order of price, the cheapest first",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/page.tsx", "lib/catalog.ts", "lib/data.ts"]
+    },
+    {
+      "id": "UC-012", "feature": "Products", "title": "See a message when a search finds nothing", "actor": "Visitor",
+      "preconditions": ["No product has the searched text in its name"],
+      "steps": ["Open the products page", "Search for the text"],
+      "expected": "The page shows 'No products found.' and no products",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/page.tsx", "lib/catalog.ts"]
+    },
+    {
+      "id": "UC-013", "feature": "Discount codes", "title": "Use a discount code", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Go to checkout", "Fill in the address", "Enter the code WELCOME10", "Press Place order"],
+      "expected": "The order has a discount of 10% of the price of the products. There is no discount on shipping. The order page shows the discount, the shipping and the right total",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/pricing.ts", "lib/codes.ts", "lib/orders.ts", "app/api/orders/route.ts", "app/checkout/page.tsx", "app/orders/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-014", "feature": "Discount codes", "title": "Refuse an expired discount code", "actor": "Visitor",
+      "preconditions": ["The cart has products", "The last day of the code has passed, as for SUMMER25"],
+      "steps": ["Go to checkout", "Fill in the address", "Enter the expired code", "Press Place order"],
+      "expected": "No order is created and the user sees 'This code is not valid'",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/codes.ts", "lib/orders.ts", "app/api/orders/route.ts", "app/checkout/page.tsx"]
+    },
+    {
+      "id": "UC-015", "feature": "Discount codes", "title": "Refuse an unknown discount code", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Go to checkout", "Fill in the address", "Enter a code that does not exist", "Press Place order"],
+      "expected": "No order is created and the user sees 'This code is not valid'",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/codes.ts", "lib/orders.ts", "app/api/orders/route.ts", "app/checkout/page.tsx"]
+    },
+    {
+      "id": "UC-016", "feature": "My orders", "title": "See my orders", "actor": "Customer",
+      "preconditions": ["The customer is signed in and has placed two or more orders"],
+      "steps": ["Open My orders"],
+      "expected": "The page shows only the orders of this customer, the newest first",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/my-orders/page.tsx", "lib/orders.ts", "lib/session.ts", "app/sign-in/page.tsx", "app/api/session/route.ts"]
+    },
+    {
+      "id": "UC-017", "feature": "My orders", "title": "Cancel an order", "actor": "Customer",
+      "preconditions": ["The customer is signed in and has an order that is not shipped"],
+      "steps": ["Open the order", "Press Cancel order"],
+      "expected": "The status of the order is 'cancelled' and its products are back in stock",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "app/api/orders/[id]/cancel/route.ts", "app/orders/[id]/page.tsx", "app/action-button.tsx"]
+    },
+    {
+      "id": "UC-018", "feature": "My orders", "title": "A shipped order cannot be cancelled", "actor": "Customer",
+      "preconditions": ["The customer is signed in and has a shipped order"],
+      "steps": ["Open the order", "Try to cancel it"],
+      "expected": "There is no Cancel order button. A request to cancel is refused with 'This order can no longer be cancelled' and the order stays shipped",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "app/api/orders/[id]/cancel/route.ts", "app/orders/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-019", "feature": "My orders", "title": "Only the customer of an order can cancel it", "actor": "Another signed-in customer",
+      "preconditions": ["An order of a different customer exists"],
+      "steps": ["Open the order", "Try to cancel it"],
+      "expected": "There is no Cancel order button. A request to cancel is refused with 'Only the customer who placed this order can cancel it' and the order does not change",
+      "priority": "high", "status": "confirmed",
+      "files": ["lib/orders.ts", "app/api/orders/[id]/cancel/route.ts", "app/orders/[id]/page.tsx", "lib/session.ts"]
+    },
+    {
+      "id": "UC-020", "feature": "Reviews", "title": "Refuse a rating outside 1 to 5", "actor": "Visitor",
+      "preconditions": [],
+      "steps": ["Open a product", "Write a review with a rating below 1 or above 5", "Press Send review"],
+      "expected": "No review is saved and the user sees 'Choose a rating from 1 to 5'",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/validation.ts", "lib/reviews.ts", "app/api/products/[id]/reviews/route.ts", "app/products/[id]/review-form.tsx", "app/products/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-021", "feature": "Reviews", "title": "Limit the length of a review", "actor": "Visitor",
+      "preconditions": [],
+      "steps": ["Open a product", "Write a review", "Press Send review"],
+      "expected": "A review of up to 300 characters is saved. A longer one is refused with 'A review can have up to 300 characters'",
+      "priority": "low", "status": "confirmed",
+      "files": ["lib/validation.ts", "lib/reviews.ts", "app/api/products/[id]/reviews/route.ts", "app/products/[id]/review-form.tsx", "app/products/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-022", "feature": "Reviews", "title": "See the average rating", "actor": "Visitor",
+      "preconditions": ["The product has reviews"],
+      "steps": ["Open the product"],
+      "expected": "The page shows the average rating with one decimal when it is not a whole number. For example, ratings of 4 and 5 show 'Rated 4.5 out of 5'",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/reviews.ts", "app/products/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-023", "feature": "Reviews", "title": "Press Send review twice quickly", "actor": "Visitor",
+      "preconditions": [],
+      "steps": ["Open a product", "Write a review", "Press Send review twice quickly"],
+      "expected": "Only one review is saved",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/validation.ts", "lib/reviews.ts", "app/api/products/[id]/reviews/route.ts", "app/products/[id]/review-form.tsx", "app/products/[id]/page.tsx"]
+    },
+    {
+      "id": "UC-024", "feature": "Reviews", "title": "See a message when a review cannot be sent", "actor": "Visitor",
+      "preconditions": ["The server cannot be reached"],
+      "steps": ["Open a product", "Write a review", "Press Send review"],
+      "expected": "The user sees 'Something went wrong. Please try again.' and the text of the review stays in the form",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/products/[id]/review-form.tsx"]
+    },
+    {
+      "id": "UC-025", "feature": "Orders", "title": "Order the same products again", "actor": "Visitor",
+      "preconditions": ["An order with 2 or more of a product exists", "The cart is empty"],
+      "steps": ["Open the order", "Press Order again"],
+      "expected": "The cart has the same products as the order, with the same quantities",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/orders/[id]/order-again.tsx", "app/orders/[id]/page.tsx", "lib/use-cart.ts"]
+    },
+    {
+      "id": "UC-026", "feature": "Cart", "title": "Remove a product from the cart", "actor": "Visitor",
+      "preconditions": ["The cart has products"],
+      "steps": ["Open the cart", "Press Remove next to a product"],
+      "expected": "The product is no longer in the cart, also after a refresh",
+      "priority": "high", "status": "confirmed",
+      "files": ["app/cart/page.tsx", "lib/use-cart.ts"]
+    },
+    {
+      "id": "UC-027", "feature": "Shop owner", "title": "Only the owner can add stock", "actor": "Customer",
+      "preconditions": ["The customer is signed in with an email that is not the owner"],
+      "steps": ["Send a request to add stock to a product"],
+      "expected": "The request is refused with 'Only the shop owner can do this' and the stock does not change",
+      "priority": "high", "status": "confirmed",
+      "files": ["app/api/products/[id]/stock/route.ts", "lib/session.ts"]
+    },
+    {
+      "id": "UC-028", "feature": "Shop owner", "title": "Add stock", "actor": "Owner",
+      "preconditions": ["The owner is signed in"],
+      "steps": ["Open /admin", "Enter a number next to a product", "Press Add"],
+      "expected": "The stock of the product goes up by that number",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/admin/page.tsx", "app/admin/stock-form.tsx", "app/api/products/[id]/stock/route.ts", "lib/validation.ts", "lib/session.ts"]
+    },
+    {
+      "id": "UC-029", "feature": "Shop owner", "title": "Mark an order as shipped", "actor": "Owner",
+      "preconditions": ["The owner is signed in", "An order is waiting"],
+      "steps": ["Open /admin", "Press Mark as shipped next to the order"],
+      "expected": "The order leaves the list and its page shows the status 'shipped'",
+      "priority": "medium", "status": "confirmed",
+      "files": ["app/admin/page.tsx", "app/action-button.tsx", "app/api/orders/[id]/ship/route.ts", "lib/orders.ts"]
+    },
+    {
+      "id": "UC-030", "feature": "Reviews", "title": "Write a review", "actor": "Visitor",
+      "preconditions": [],
+      "steps": ["Open a product", "Enter a name, a rating from 1 to 5 and a text", "Press Send review"],
+      "expected": "The review shows on the product page with the name, the rating and the text, also after a refresh",
+      "priority": "medium", "status": "confirmed",
+      "files": ["lib/validation.ts", "lib/reviews.ts", "app/api/products/[id]/reviews/route.ts", "app/products/[id]/review-form.tsx", "app/products/[id]/page.tsx"]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Bugs live at the limits",
+  "short": "Mistakes hide exactly at a limit, like \"more than\" where \"at least\" was meant. Test just below, exactly at, and just above.",
+  "labels": {
+    "sign": "120 cm or taller",
+    "no": "too small",
+    "yes": "may ride",
+    "easy": "easy"
+  },
+  "steps": [
+    { "title": "Tall enough for the ride?", "text": "A sign at the fair says: 120 cm or taller. This visitor is exactly 120 cm. The sign is clear, so they may ride." },
+    { "title": "Test around the limit", "text": "At 90 cm or 150 cm, the answer is easy. Almost any code gets it right. The risky place is the limit, so test three values: just below, exactly at, and just above." },
+    { "title": "One small sign, one wrong answer", "text": "The gate was built with \"more than 120\", not \"120 or more\". The tall visitor gets in, so the gate seems to work. The visitor of exactly 120 cm is refused." },
+    { "title": "The same mistake in an app", "text": "Look for the limit in this problem: an amount, a length or a date. What happens just below it, exactly at it, and just above it?" },
+    { "title": "Three small tests find it", "text": "119 is refused: correct. 121 may ride: correct. 120 is refused, but the rule says it may ride. Only the test exactly at the limit shows the bug." },
+    { "title": "Your turn", "text": "" }
+  ],
+  "question": {
+    "text": "A shop gives a discount for 10 items or more. Which numbers do you test first?",
+    "options": [
+      { "text": "1, 50 and 100", "reply": "These are all far from the limit. A shop that needs 11 items by mistake would still pass." },
+      { "text": "9, 10 and 11", "correct": true, "reply": "Just below, exactly at, and just above the limit. If the discount starts at the wrong number, one of these shows it." },
+      { "text": "Only 10", "reply": "10 is the most important one, but alone it does not show if 9 items get the discount too." }
+    ]
+  },
+  "example": {
+    "title": "Free shipping from $50",
+    "expected": "An order of exactly $50.00 has free shipping",
+    "actual": "An order of exactly $50.00 pays $4.99 for shipping. At $50.01 it is free",
+    "fix": "Use \"50 or more\" (>=) and not \"more than 50\" (>)"
+  }
+}

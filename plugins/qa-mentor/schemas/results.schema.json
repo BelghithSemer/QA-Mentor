@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "qa-mentor results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "results"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "results": { "type": "array", "items": { "$ref": "#/definitions/result" } }
+  },
+  "definitions": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["useCaseId", "test", "type", "result", "commit", "ranAt"],
+      "properties": {
+        "useCaseId": { "type": "string", "pattern": "^UC-[0-9]{3,}$" },
+        "test": { "$ref": "#/definitions/text" },
+        "type": { "enum": ["white-box", "black-box"] },
+        "result": { "enum": ["passed", "failed"] },
+        "cause": { "enum": ["app-bug", "test-bug", "environment", "flaky"] },
+        "severity": { "enum": ["high", "medium", "low"] },
+        "expected": { "$ref": "#/definitions/text" },
+        "actual": { "$ref": "#/definitions/text" },
+        "reproduce": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "suggestedFix": { "$ref": "#/definitions/text" },
+        "lesson": { "enum": ["black-box-vs-white-box", "boundary-values", "regression"] },
+        "commit": {
+          "description": "Short commit, with '+changes' when files were not committed. Null outside git.",
+          "type": ["string", "null"]
+        },
+        "ranAt": { "$ref": "#/definitions/text" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "result": { "const": "failed" } } },
+          "then": { "required": ["cause", "actual"] },
+          "else": { "properties": { "cause": false, "actual": false, "severity": false } }
+        },
+        {
+          "if": { "required": ["cause"], "properties": { "cause": { "const": "app-bug" } } },
+          "then": { "required": ["severity", "expected", "reproduce", "suggestedFix", "lesson"] }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Two ways to look at a feature",
+  "short": "A black-box test uses the app like a user. A white-box test knows the code and checks the paths inside. Each finds problems that the other can miss.",
+  "labels": {
+    "tea": "Tea",
+    "coffee": "Coffee",
+    "outside": "Black box",
+    "inside": "White box"
+  },
+  "steps": [
+    { "title": "Press a button, get a drink", "text": "You press Tea and get tea. You do not know how the machine works, and you do not need to. You only see what goes in and what comes out." },
+    { "title": "Outside and inside", "text": "A black-box test uses the front, like a customer. A white-box test opens the machine and follows each pipe. In an app, the front is the page, and the pipes are the code." },
+    { "title": "Looking from one side only", "text": "Tea works, so the front looks fine. Nobody tried Coffee, and its pipe is broken. It can also be the other way round: every pipe is good, but a button is connected to the wrong one." },
+    { "title": "One feature, two views", "text": "First read this problem as a user: what did you expect on the page? Then as a developer: which path in the code gave the wrong result?" },
+    { "title": "Together they tell the whole story", "text": "The black-box test presses Coffee and gets an empty cup, so you know that a customer has a problem. The white-box test checks the pipe, so you know where it is." },
+    { "title": "Your turn", "text": "" }
+  ],
+  "question": {
+    "text": "You want to be sure that a customer can really finish an order in the shop. Which test shows that best?",
+    "options": [
+      { "text": "A test of the function that adds up the prices", "reply": "This is a useful white-box test. But the button, the form or the saving could still be broken." },
+      { "text": "A test that fills the cart and places the order on the page", "correct": true, "reply": "This black-box test goes the same way as the customer, so it shows that all parts work together." },
+      { "text": "Reading the code carefully", "reply": "Reading helps, but it is not a test. Nothing was run, so nothing was shown to work." }
+    ]
+  },
+  "example": {
+    "title": "Change the delivery address",
+    "expected": "After saving, the order shows the whole new address",
+    "actual": "The page says that it was saved, but the order still shows the old city",
+    "fix": "Save the city too. The code copies only the name, street and postcode"
+  }
+}

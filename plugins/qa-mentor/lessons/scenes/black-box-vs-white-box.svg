@@ -1,0 +1,50 @@
+<svg viewBox="0 -16 800 476" aria-hidden="true" focusable="false">
+<style>
+.front { transform: translateX(200px); transition: transform .8s ease-in-out; }
+[data-step="2"] .front, [data-step="3"] .front, [data-step="5"] .front { transform: none; }
+.rear { transform: translateX(-60px); opacity: 0; transition: transform .8s ease-in-out, opacity .5s; }
+[data-step="2"] .rear, [data-step="3"] .rear, [data-step="5"] .rear { transform: none; opacity: 1; }
+.door { transform-origin: 460px 0; transition: transform .8s .5s ease-in-out; }
+[data-step="2"] .door, [data-step="3"] .door, [data-step="5"] .door { transform: scaleX(.1); }
+.finger { transform: translate(330px, 300px) rotate(-62deg); opacity: 0; transition: transform .8s ease-in-out, opacity .3s; }
+[data-step="1"] .finger { transform: translate(466px, 119px) rotate(-62deg); opacity: 1; }
+[data-step="3"] .finger { transform: translate(266px, 119px) rotate(-62deg); opacity: 1; }
+[data-step="5"] .finger { transform: translate(266px, 187px) rotate(-62deg); opacity: 1; }
+.fill { transform: scaleY(0); transform-origin: 0 392px; }
+[data-step="1"] .fill, [data-step="2"] .fill, [data-step="3"] .fill { transform: none; }
+[data-step="1"] .fill { animation: fill 1.4s .9s both; }
+@keyframes fill { from { transform: scaleY(0); } to { transform: none; } }
+[data-step="1"] .pour { animation: pour 1.4s .8s both; } .pour { opacity: 0; }
+@keyframes pour { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+.flow { stroke-dasharray: 14 12; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -26; } }
+.drip { animation: drip 1.4s ease-in infinite; }
+@keyframes drip { from { transform: none; opacity: 1; } to { transform: translateY(70px); opacity: 0; } }
+[data-step="5"] .late { transition-delay: .9s; }
+[data-step="6"] .front { opacity: .35; }
+</style>
+<path class="ground" d="M-900 420h2600v90H-900z"/>
+<g class="front">
+  <rect class="machine" x="80" y="40" width="240" height="380" rx="18"/>
+  <rect class="plate" x="104" y="64" width="192" height="180" rx="10"/>
+  <g class="button"><rect x="120" y="92" width="160" height="54" rx="10"/><rect x="120" y="160" width="160" height="54" rx="10"/><circle class="tea" cx="144" cy="119" r="10"/><circle class="coffee" cx="144" cy="187" r="10"/>
+    <text x="164" y="129">{{tea}}</text><text x="164" y="197">{{coffee}}</text></g>
+  <path class="hole" d="M120 266h160v130H120z"/><path class="tea-line pour" d="M200 270v100" stroke-width="8"/>
+  <clipPath id="cup"><path d="M168 322h64l-8 52h-48z"/></clipPath><g clip-path="url(#cup)"><path class="tea fill" d="M160 330h80v44h-80z"/></g>
+  <path class="cup" d="M168 322h64l-8 52h-48zM232 332h16v22h-20"/>
+</g>
+<g class="rear">
+  <rect class="machine open" x="460" y="40" width="260" height="380" rx="18"/>
+  <rect class="tea" x="490" y="66" width="80" height="84" rx="10"/><rect class="coffee" x="610" y="66" width="80" height="84" rx="10"/>
+  <path class="pipe" d="M530 150v90q0 24 24 24h12q24 0 24 24v34M650 150v34M650 226v14q0 24-24 24h-12q-24 0-24 24"/><path class="tea-line flow" data-on="2 3" d="M530 150v90q0 24 24 24h12q24 0 24 24v34"/>
+  <path class="pipe" data-on="1 2" d="M650 170v70"/>
+  <g data-on="3 5"><path class="line" stroke-width="4" d="M638 186l8 8 6-9 10 8M638 224l9-7 6 8 9-6"/></g><g data-on="5"><circle class="coffee drip" cx="650" cy="200" r="7"/></g>
+  <clipPath id="cup2"><path d="M558 340h64l-8 52h-48z"/></clipPath><g clip-path="url(#cup2)"><path class="tea fill" d="M550 350h80v44h-80z"/></g>
+  <path class="cup" d="M558 340h64l-8 52h-48zM622 350h16v22h-20"/>
+  <rect class="door machine" x="460" y="40" width="260" height="380" rx="18"/>
+</g>
+<g data-on="2" class="tags"><g><rect x="96" y="2" width="208" height="46" rx="23"/><text x="200" y="35" text-anchor="middle">{{outside}}</text></g><g><rect x="486" y="2" width="208" height="46" rx="23"/><text x="590" y="35" text-anchor="middle">{{inside}}</text></g></g>
+<g class="finger"><use href="#hand"/></g>
+<g data-on="3" class="late"><use href="#ok" x="66" y="350"/><use href="#no" x="716" y="204"/></g>
+<g data-on="5" class="late"><use href="#no" x="66" y="350"/><use href="#probe" transform="translate(632 205) rotate(-90) scale(.8)"/><use href="#no" x="730" y="204"/></g>
+</svg>

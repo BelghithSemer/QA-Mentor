@@ -1,0 +1,24 @@
+{
+  "name": "qa-mentor-dev",
+  "private": true,
+  "type": "module",
+  "description": "Development tools for the qa-mentor plugin. Users never install this.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts-dev/build-validators.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "claude plugin validate --strict plugins/qa-mentor",
+    "try-map": "node tests/run-map.mjs",
+    "eval": "node evals/run.mjs",
+    "prove": "node evals/prove.mjs",
+    "benchmark": "node evals/benchmark.mjs",
+    "compare": "node evals/compare.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
