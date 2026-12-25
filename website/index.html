@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QA Mentor</title>
+<meta name="claude:search" content="The website of QA Mentor, a Claude Code plugin that tests whether the features of an app work. The home page shows how it works in an animated yellow scene. It leads to a course of 35 animated lessons about QA testing, with experiments, questions, search and progress.">
+<meta name="description" content="QA Mentor tests whether the features of your app really work, and teaches you the testing idea behind each failure.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23f'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%2317171a' stroke-width='4.500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<header>
+  <button id="menu" class="icon" aria-label="Open the lesson list" aria-expanded="false" aria-controls="course"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 17l6 6L25 9"/></svg>QA Mentor</a>
+  <nav id="links" aria-label="Site"><a href="#how">How it works</a><a href="#course-map">Course</a><a href="#install">Install</a></nav>
+  <button id="find" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search lessons and words</span><kbd>Ctrl K</kbd></button>
+  <button id="theme" class="icon" aria-label="Change between light and dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div id="home">
+  <section class="hero" id="how">
+    <div class="words">
+      <h1>Your app looks finished. Find out if it works.</h1>
+      <p>QA Mentor is a Claude Code plugin. It tests the features of your app, shows what is broken, and teaches you the testing idea behind each failure.</p>
+      <p class="act"><a class="button" href="#install">Install the plugin</a><a class="button plain" id="start" href="#what-testing-is">Start the free course</a></p>
+    </div>
+    <svg id="hero" role="img" aria-labelledby="story-text"></svg>
+    <div class="story"><div id="story" role="group" aria-label="How it works"></div><p id="story-text"></p></div>
+  </section>
+
+  <section class="band proof">
+    <div>
+      <h2>You see what is wrong, and why</h2>
+      <p>Each problem shows what you expected, what happens instead, the steps to see it yourself, and a suggested fix. Your code changes only when you ask for it.</p>
+      <p>You decide what is correct. QA Mentor never takes the code as proof of what your app should do, so it asks you first.</p>
+    </div>
+    <figure><img src="problem.webp" width="1640" height="1534" alt="A problem in the QA Mentor dashboard: an order of exactly $50.00 should have free shipping, but the cart asks for $4.99."><figcaption>A real result from our example shop</figcaption></figure>
+  </section>
+
+  <section class="band bugs">
+    <h2>We hid 20 bugs in a shop. It found all 20, three times.</h2>
+    <div id="runs"></div>
+    <p>On the same shop without the bugs, three more runs gave no false alarm. Do not expect 100% in your own app: this shop is small, and we planted the bugs ourselves. Measured on 25 December 2026 with Claude Opus 5.5.</p>
+  </section>
+
+  <section class="band course" id="course-map">
+    <h2>Learn testing by watching it happen</h2>
+    <p>35 short animated lessons in one small online shop. No experience needed.</p>
+    <ul id="chapters"></ul>
+  </section>
+
+  <section class="band install" id="install">
+    <div>
+      <h2>Install it in Claude Code</h2>
+      <p>Type these two lines, one after the other:</p>
+      <pre><code>/plugin marketplace add BelghithSemer/QA-Mentor
+/plugin install qa-mentor@qa-mentor</code></pre>
+      <p>Then open your project and begin with:</p>
+      <pre><code>/qa-mentor:map</code></pre>
+    </div>
+    <div>
+      <h3>What you need</h3>
+      <p>Claude Code, Node.js 20.12 or newer, git, and Chrome or Edge. It supports Next.js and Node.js projects. It uses your Claude plan or API credit.</p>
+      <h3>What it does to your project</h3>
+      <p>It adds tests and a <code>.qa-mentor</code> folder. It tests a private copy on your computer, and stops to ask when your settings point to a remote database.</p>
+      <h3>What it does not do</h3>
+      <p>It is not a security scanner, and it does not test speed, design or accessibility. It can miss a bug.</p>
+    </div>
+  </section>
+  <footer><p>QA Mentor is open source, under the MIT licence.</p><a href="#how">Back to the top</a></footer>
+</div>
+<div id="layout">
+  <nav id="course" aria-label="Lessons"></nav>
+  <main>
+    <div id="intro"><p id="chapter"></p><h1 id="title"></h1><p id="summary"></p></div>
+    <div id="stage">
+      <svg id="scene" role="img" aria-labelledby="step-title" preserveAspectRatio="xMidYMid meet"></svg>
+      <dl id="hud"></dl>
+      <div id="controls">
+        <button id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-5M7 3v4h4"/></svg>Replay</button>
+        <button id="pause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pause</span></button>
+      </div>
+    </div>
+    <ol id="steps" aria-label="Steps in this lesson"></ol>
+  </main>
+  <aside>
+    <div id="panel" tabindex="-1">
+      <p id="count"></p>
+      <h2 id="step-title"></h2>
+      <div id="text" aria-live="polite"></div>
+    </div>
+    <div id="move"><button id="back">Back</button><button id="next"></button></div>
+  </aside>
+</div>
+<dialog id="search" aria-label="Search">
+  <input id="query" type="search" placeholder="For example: boundary, login, mock" autocomplete="off" aria-label="Search lessons and words">
+  <ul id="hits"></ul>
+</dialog>
+<noscript>This course needs JavaScript to show the animated lessons.</noscript>
+<script src="scene.js"></script>
+<script src="course.js"></script>
+<script src="lessons/1-basics.js"></script>
+<script src="lessons/2-app.js"></script>
+<script src="lessons/3-daily.js"></script>
+<script src="labs.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

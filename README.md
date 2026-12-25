@@ -55,7 +55,7 @@ Every failure is run twice and gets a cause: a bug in the app, a wrong test, a p
 - It uses your Claude plan or API credit. A large app costs more.
 - Apps that need outside services to start may need a test setup first.
 - The GitHub Actions file was tested command by command on a computer, not on GitHub itself.
-- There are three lessons, in English.
+- There are three lessons in the plugin, in English. The website, with a longer course about testing, is in [`website/`](website/README.md).
 
 ## Benchmark
 
