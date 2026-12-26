@@ -1,0 +1,13 @@
+{
+  "name": "qa-mentor",
+  "description": "QA Mentor: tests whether the features of your app really work, and teaches the testing idea behind each failure.",
+  "owner": { "name": "BelghithSemer" },
+  "plugins": [
+    {
+      "name": "qa-mentor",
+      "source": "./plugins/qa-mentor",
+      "description": "Finds the use cases of a Next.js or Node.js app, asks you to confirm them, then writes and runs tests to show which features really work.",
+      "category": "testing"
+    }
+  ]
+}

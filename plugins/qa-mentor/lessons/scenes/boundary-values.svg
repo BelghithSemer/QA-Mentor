@@ -1,0 +1,47 @@
+<svg viewBox="0 0 800 460" aria-hidden="true" focusable="false">
+<style>
+.wheel { transform-box: fill-box; transform-origin: center; animation: turn 40s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.exact { transform: translate(300px, 0); transition: transform 1.2s ease-in-out; }
+[data-step="1"] .exact { animation: walk-in 1.6s ease-out; }
+@keyframes walk-in { from { transform: translate(-80px, 0); } }
+[data-step="3"] .exact { transform: translate(415px, 0); }
+.tall { transform: translate(-100px, 0); opacity: 0; }
+[data-step="3"] .tall { transform: translate(650px, 0); opacity: 1; animation: ride 1.8s ease-in-out; }
+@keyframes ride { from { transform: translate(100px, 0); } }
+.bar { transform-origin: 500px 300px; transition: transform .5s; }
+[data-step="3"] .bar { animation: bar 1.9s ease-in-out; }
+@keyframes bar { 0%, 80% { transform: rotate(-70deg); } }
+[data-step="3"] .late { transition-delay: 1.8s; }
+.flag { transform: translateY(-190px); opacity: 0; transition: transform .6s cubic-bezier(.3, 1.4, .6, 1), opacity .3s; }
+.flag.b { transition-delay: .25s; } .flag.c { transition-delay: .5s; }
+[data-step="2"] .flag, [data-step="5"] .flag, .answered .flag { transform: none; opacity: 1; }
+[data-step="5"] .r1 { transition-delay: .4s; } [data-step="5"] .r2 { transition-delay: .8s; } [data-step="5"] .r3 { transition-delay: 1.2s; }
+[data-step="6"] .age, [data-step="6"] .easy { opacity: 0; }
+.items { opacity: 0; } .answered .items, [data-step="6"] .items.mid { opacity: 1; }
+</style>
+<g data-on="1 3 4">
+  <g class="line" stroke-width="6" fill="none"><g class="wheel"><circle cx="680" cy="170" r="105"/><path d="M680 65v210M575 170h210M606 96l148 148M754 96L606 244"/></g><path d="M680 170l-55 230M680 170l55 230"/></g>
+  <circle class="ink" cx="680" cy="170" r="10"/>
+  <path class="ground" d="M-900 400h2600v90H-900z"/>
+  <path class="ruler" d="M196 130h26v270h-26z"/><path class="line" stroke-width="4" d="M196 160h13M196 184h13M196 208h26M196 232h13M196 256h13M196 280h13M196 304h26M196 328h13M196 352h13M196 376h13"/>
+  <path class="limit" d="M150 208h290"/>
+  <g class="sign"><path d="M178 70h-16v60h16"/><rect x="60" y="28" width="310" height="66" rx="10"/><text x="215" y="72" text-anchor="middle">{{sign}}</text></g>
+  <g class="tall"><g transform="translate(0 400) scale(1.25)" class="person two"><path d="M-22-62h18v62h-18zM4-62h18v62H4z"/><rect x="-30" y="-138" width="60" height="86" rx="22"/><circle cy="-166" r="26"/></g></g>
+  <path class="post" d="M488 270h24v130h-24z"/>
+  <path class="bar gate" d="M500 292h118v16H500z"/>
+  <g class="exact"><g transform="translate(0 400)" class="person"><path d="M-22-62h18v62h-18zM4-62h18v62H4z"/><rect x="-30" y="-138" width="60" height="86" rx="22"/><circle cy="-166" r="26"/></g></g>
+</g>
+<g data-on="3"><rect class="code" x="396" y="84" width="176" height="54" rx="8"/><text class="codetext" x="484" y="121" text-anchor="middle">cm &gt; 120</text></g>
+<g data-on="3" class="late"><use href="#no" x="415" y="174"/></g>
+<g data-on="2 5 6" transform="translate(0 -60)">
+  <path class="zone-no" d="M40 210h360v90H40z"/><path class="zone-yes" d="M400 210h360v90H400z"/>
+  <path class="line" stroke-width="6" d="M40 300h720M400 200v116M290 288v24M510 288v24M130 288v24M670 288v24"/>
+  <g class="age" text-anchor="middle"><text x="130" y="356">90</text><text x="290" y="356">119</text><text x="400" y="356" class="strong">120</text><text x="510" y="356">121</text><text x="670" y="356">150</text>
+    <text x="150" y="264" class="soft">{{no}}</text><text x="650" y="264" class="soft">{{yes}}</text></g>
+  <g class="items" text-anchor="middle"><text x="290" y="356">9</text><text x="510" y="356">11</text></g><text class="items mid strong" x="400" y="356" text-anchor="middle">10</text>
+  <g class="easy soft" text-anchor="middle" data-on="2"><text x="130" y="404">{{easy}}</text><text x="670" y="404">{{easy}}</text></g>
+  <g class="flag a"><use href="#probe" x="290" y="290"/></g><g class="flag b"><use href="#probe" x="400" y="290"/></g><g class="flag c"><use href="#probe" x="510" y="290"/></g>
+</g>
+<use href="#ok" x="290" y="350" data-on="5" class="r1"/><use href="#no" x="400" y="350" data-on="5" class="r2"/><use href="#ok" x="510" y="350" data-on="5" class="r3"/>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "title": "Old features can break too",
+  "short": "A change in one place can break something that worked yesterday, because features share code. Run the old tests again after each change.",
+  "labels": {
+    "kitchen": "Kitchen",
+    "shower": "Shower",
+    "garden": "Garden",
+    "shared": "shared pipe",
+    "new": "new"
+  },
+  "steps": [
+    { "title": "A new tap in the kitchen", "text": "A plumber puts a new tap in the kitchen. They turn it on, and the water runs. The job looks finished." },
+    { "title": "Everything is connected", "text": "The kitchen, the shower and the garden all use one pipe. A change to it can reach every room. Features in an app share code in the same way." },
+    { "title": "Nobody looked upstairs", "text": "While working on the shared pipe, the plumber closed a small valve. The new tap is perfect, but the shower is dry. This is a regression: something that worked before is now broken." },
+    { "title": "The same thing in an app", "text": "The question here is not only what is wrong. It is also: what was changed just before, and what else uses that code?" },
+    { "title": "Test the old things again", "text": "After each change, turn on every tap that uses the pipe, not only the new one. The dry shower is found in a minute, while you still remember what you changed." },
+    { "title": "Your turn", "text": "" }
+  ],
+  "question": {
+    "text": "You change the code that calculates prices, because the product page was wrong. What do you test?",
+    "options": [
+      { "text": "Only the product page", "reply": "That is the new tap. The cart and the orders use the same code, and they may be broken now." },
+      { "text": "The product page, the cart and the orders", "correct": true, "reply": "All of them use the code that you changed, so all of them can break." },
+      { "text": "Nothing, if the app still starts", "reply": "An app can start perfectly and still show a wrong price." }
+    ]
+  },
+  "example": {
+    "title": "Change the delivery address",
+    "expected": "The order shows the whole new address, as it did last week",
+    "actual": "After the \"cancel an order\" feature was added, the new city is no longer saved",
+    "fix": "Put the city back. It was lost when the shared order code was changed"
+  }
+}

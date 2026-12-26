@@ -1,0 +1,185 @@
+{
+  "app": "examples/buggy-shop",
+  "bugs": [
+    {
+      "id": "BUG-01",
+      "useCaseId": "UC-002",
+      "area": "Business rules",
+      "file": "lib/pricing.ts",
+      "description": "An order of exactly $50.00 still pays shipping, because the check is > and not >=.",
+      "find": "subtotal > FREE_SHIPPING",
+      "correct": "subtotal >= FREE_SHIPPING"
+    },
+    {
+      "id": "BUG-02",
+      "useCaseId": "UC-004",
+      "area": "Business rules",
+      "file": "lib/orders.ts",
+      "description": "An order for more than the stock is accepted when at least 1 item is left, so stock goes below zero.",
+      "find": "product.stock < 1",
+      "correct": "product.stock < quantity"
+    },
+    {
+      "id": "BUG-03",
+      "useCaseId": "UC-007",
+      "area": "Data correctness",
+      "file": "lib/orders.ts",
+      "description": "Changing the delivery address does not save the new city.",
+      "find": "const { name, street, postcode } = address;\n  order.address = { ...order.address, name, street, postcode };",
+      "correct": "order.address = address;"
+    },
+    {
+      "id": "BUG-04",
+      "useCaseId": "UC-010",
+      "area": "Main flows",
+      "file": "lib/catalog.ts",
+      "description": "Search finds only names that start with the text, so \"mug\" does not find \"Stoneware mug\".",
+      "find": ".startsWith(wanted)",
+      "correct": ".includes(wanted)"
+    },
+    {
+      "id": "BUG-05",
+      "useCaseId": "UC-011",
+      "area": "Data correctness",
+      "file": "lib/catalog.ts",
+      "description": "Prices are sorted as text, so $6.00 comes after $39.00.",
+      "find": "String(a.price).localeCompare(String(b.price))",
+      "correct": "a.price - b.price"
+    },
+    {
+      "id": "BUG-06",
+      "useCaseId": "UC-012",
+      "area": "States",
+      "file": "app/page.tsx",
+      "description": "A search without results shows an empty page, because the message looks at all products and not at the results.",
+      "find": "data.products.length === 0",
+      "correct": "products.length === 0"
+    },
+    {
+      "id": "BUG-07",
+      "useCaseId": "UC-013",
+      "area": "Business rules",
+      "file": "lib/pricing.ts",
+      "description": "The discount is also taken off the shipping.",
+      "find": "((subtotal + shipping) * percent)",
+      "correct": "(subtotal * percent)"
+    },
+    {
+      "id": "BUG-08",
+      "useCaseId": "UC-014",
+      "area": "Business rules",
+      "file": "lib/codes.ts",
+      "description": "An expired code still gives a discount, because the last day is never checked.",
+      "find": "c.code === wanted",
+      "correct": "c.code === wanted && new Date().toISOString().slice(0, 10) <= c.lastDay"
+    },
+    {
+      "id": "BUG-09",
+      "useCaseId": "UC-016",
+      "area": "Data correctness",
+      "file": "lib/orders.ts",
+      "description": "My orders shows the oldest order first.",
+      "find": "data.orders.filter((o) => o.email === email)",
+      "correct": "data.orders.filter((o) => o.email === email).reverse()"
+    },
+    {
+      "id": "BUG-10",
+      "useCaseId": "UC-017",
+      "area": "Data correctness",
+      "file": "lib/orders.ts",
+      "description": "Cancelling an order does not put the products back in stock.",
+      "find": "order.status = 'cancelled';",
+      "correct": "order.status = 'cancelled';\n  for (const item of order.items) findProduct(item.productId)!.stock += item.quantity;"
+    },
+    {
+      "id": "BUG-11",
+      "useCaseId": "UC-018",
+      "area": "Business rules",
+      "file": "lib/orders.ts",
+      "description": "A shipped order can still be cancelled.",
+      "find": "order.status !== 'cancelled'",
+      "correct": "order.status === 'placed'"
+    },
+    {
+      "id": "BUG-12",
+      "useCaseId": "UC-019",
+      "area": "Permissions",
+      "file": "lib/orders.ts",
+      "description": "Any signed-in customer can cancel the order of another customer.",
+      "find": "if (!email) throw",
+      "correct": "if (!email || email !== order.email) throw"
+    },
+    {
+      "id": "BUG-13",
+      "useCaseId": "UC-020",
+      "area": "Input validation",
+      "file": "lib/validation.ts",
+      "description": "A rating above 5 is accepted.",
+      "find": ".int(rating).min(1, rating)",
+      "correct": ".int(rating).min(1, rating).max(5, rating)"
+    },
+    {
+      "id": "BUG-14",
+      "useCaseId": "UC-021",
+      "area": "Input validation",
+      "file": "lib/validation.ts",
+      "description": "A review of exactly 300 characters is refused.",
+      "find": ".max(299,",
+      "correct": ".max(300,"
+    },
+    {
+      "id": "BUG-15",
+      "useCaseId": "UC-022",
+      "area": "Data correctness",
+      "file": "lib/reviews.ts",
+      "description": "The average rating is rounded to a whole number, so 4.5 shows as 5.",
+      "find": "Math.round(average)",
+      "correct": "Math.round(average * 10) / 10"
+    },
+    {
+      "id": "BUG-16",
+      "useCaseId": "UC-023",
+      "area": "States",
+      "file": "app/products/[id]/review-form.tsx",
+      "description": "Pressing Send review twice quickly saves the review twice, because the button stays active.",
+      "find": "<button>{sending",
+      "correct": "<button disabled={sending}>{sending"
+    },
+    {
+      "id": "BUG-17",
+      "useCaseId": "UC-024",
+      "area": "Error handling",
+      "file": "app/products/[id]/review-form.tsx",
+      "description": "When the server cannot be reached, the form shows nothing.",
+      "find": "console.error(e);",
+      "correct": "setError('Something went wrong. Please try again.');"
+    },
+    {
+      "id": "BUG-18",
+      "useCaseId": "UC-025",
+      "area": "Main flows",
+      "file": "app/orders/[id]/order-again.tsx",
+      "description": "Order again puts 1 of each product in the cart, not the ordered quantity.",
+      "find": "addToCart(item.productId)",
+      "correct": "addToCart(item.productId, item.quantity)"
+    },
+    {
+      "id": "BUG-19",
+      "useCaseId": "UC-026",
+      "area": "Data correctness",
+      "file": "lib/use-cart.ts",
+      "description": "A removed product comes back after a refresh, because the change is not saved.",
+      "find": "const remove = (productId: string) => setCart(",
+      "correct": "const remove = (productId: string) => save("
+    },
+    {
+      "id": "BUG-20",
+      "useCaseId": "UC-027",
+      "area": "Permissions",
+      "file": "app/api/products/[id]/stock/route.ts",
+      "description": "Any signed-in customer can add stock.",
+      "find": "import { currentEmail } from '@/lib/session';\nimport { stockSchema } from '@/lib/validation';\n\nexport async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {\n  if (!(await currentEmail()))",
+      "correct": "import { currentEmail, OWNER } from '@/lib/session';\nimport { stockSchema } from '@/lib/validation';\n\nexport async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {\n  if ((await currentEmail()) !== OWNER)"
+    }
+  ]
+}

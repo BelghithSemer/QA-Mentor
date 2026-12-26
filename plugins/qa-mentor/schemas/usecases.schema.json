@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "qa-mentor use cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "useCases"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "useCases": { "type": "array", "items": { "$ref": "#/definitions/useCase" } }
+  },
+  "definitions": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "useCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "feature", "title", "actor", "preconditions", "steps", "expected", "priority", "status", "files"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^UC-[0-9]{3,}$" },
+        "feature": { "$ref": "#/definitions/text" },
+        "title": { "$ref": "#/definitions/text" },
+        "actor": { "$ref": "#/definitions/text" },
+        "preconditions": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+        "expected": { "$ref": "#/definitions/text" },
+        "priority": { "enum": ["high", "medium", "low"] },
+        "status": { "enum": ["unconfirmed", "confirmed", "rejected"] },
+        "files": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+        "question": {
+          "description": "Open question for the user, when the code looks wrong or unclear. A use case with an open question cannot be confirmed.",
+          "$ref": "#/definitions/text"
+        }
+      }
+    }
+  }
+}

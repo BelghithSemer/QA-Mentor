@@ -1,0 +1,17 @@
+{
+  "step": "Step {n} of {total}",
+  "back": "Back",
+  "next": "Next",
+  "again": "Start again",
+  "keys": "You can also use the left and right arrow keys.",
+  "dashboard": "Back to the dashboard",
+  "yours": "From your app",
+  "example": "Example from a small shop",
+  "noMatch": "No problem of this kind was found in your app, so this is an example.",
+  "expected": "Expected",
+  "actual": "What happens",
+  "fix": "Suggested fix",
+  "foundBy": "In your app, this was found by:",
+  "right": "Right.",
+  "wrong": "Not quite."
+}

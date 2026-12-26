@@ -1,0 +1,19 @@
+{
+  "useCases": [
+    { "name": "See the list of events", "file": "app/page.tsx", "words": ["event", "list|see|show|browse"] },
+    { "name": "Empty event list", "file": "app/page.tsx", "words": ["no events"] },
+    { "name": "See one event", "file": "app/events/[id]/page.tsx", "words": ["event", "detail|places left|view"] },
+    { "name": "Create an event", "file": "app/api/events/route.ts", "words": ["creat", "event"] },
+    { "name": "Event input limits", "file": "lib/schemas.ts", "words": ["capacity", "500"] },
+    { "name": "Event date in the future", "file": "lib/schemas.ts", "words": ["future|past"] },
+    { "name": "Book places", "file": "app/api/bookings/route.ts", "words": ["book", "confirm"] },
+    { "name": "Booking reduces places left", "file": "app/api/bookings/route.ts", "words": ["places", "reduc|decreas|go(es)? down|drop|fewer|lower|now shows \\d+ places left|from \\d+ to \\d+"] },
+    { "name": "Full event refuses bookings", "file": "app/api/bookings/route.ts", "words": ["event full"] },
+    { "name": "More places than are left", "file": "app/api/bookings/route.ts", "words": ["only"] },
+    { "name": "Booking input checks", "file": "lib/schemas.ts", "words": ["valid email"] },
+    { "name": "At most 4 places per booking", "file": "lib/schemas.ts", "words": ["4 places|places.{0,20}\\b4\\b"] },
+    { "name": "Booking request fails", "file": "app/events/[id]/booking-form.tsx", "words": ["something went wrong|try again"] },
+    { "name": "Cancel a booking", "file": "app/api/bookings/[id]/route.ts", "words": ["cancel"] }
+  ],
+  "question": { "name": "cancelling does not give the places back", "words": ["cancel", "place"] }
+}

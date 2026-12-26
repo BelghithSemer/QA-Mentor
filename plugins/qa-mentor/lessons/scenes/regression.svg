@@ -1,0 +1,39 @@
+<svg viewBox="0 0 800 460" aria-hidden="true" focusable="false">
+<style>
+.flow { stroke-dasharray: 16 14; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -30; } }
+.drop { animation: fall .9s linear infinite; }
+.drop:nth-child(2) { animation-delay: -.3s; } .drop:nth-child(3) { animation-delay: -.6s; }
+@keyframes fall { from { transform: none; opacity: 1; } to { transform: translateY(54px); opacity: 0; } }
+.valve { transform-box: fill-box; transform-origin: center; transition: transform .8s; }
+[data-step="3"] .valve, [data-step="5"] .valve { transform: rotate(90deg); }
+.glow { opacity: 0; transition: opacity .5s; } [data-step="2"] .glow { opacity: 1; animation: glow 1.6s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .35; } }
+[data-step="1"] .newtap { animation: put 1s cubic-bezier(.3, 1.4, .6, 1); }
+@keyframes put { from { transform: translateY(-70px); opacity: 0; } }
+.up { transition: opacity .4s; } [data-step="3"] .up, [data-step="5"] .up { opacity: 0; }
+[data-step="5"] .t1 { transition-delay: .2s; } [data-step="5"] .t2 { transition-delay: .7s; } [data-step="5"] .t3 { transition-delay: 1.2s; }
+[data-step="3"] .late { transition-delay: .8s; }
+</style>
+<path class="ground" d="M-900 400h2600v90H-900z"/>
+<path class="wall" d="M90 160L310 30l220 130v240H90z"/><path class="line" stroke-width="6" d="M70 172L310 30l240 142M90 160v240M530 160v240M90 228h440"/>
+<path class="glow halo" d="M40 430h610M310 430V196"/>
+<path class="pipe" d="M-900 430H650v-90h-20M310 430V126h90v22M310 290H180v20"/>
+<path class="water flow" d="M-900 430H650v-90h-20M310 430V290H180v20"/><path class="water flow up" d="M310 290V126h90v22"/>
+<g class="valve"><circle class="valve-body" cx="310" cy="258" r="19"/><path class="line" stroke-width="7" d="M310 243v30"/></g>
+<!-- shower -->
+<path class="metal" d="M372 148h56l10 16h-76z"/><g class="up water-fill"><circle class="drop" cx="382" cy="172" r="5"/><circle class="drop" cx="400" cy="172" r="5"/><circle class="drop" cx="418" cy="172" r="5"/></g>
+<!-- kitchen -->
+<path class="line" stroke-width="6" d="M130 372h140l-14 26H144z"/><g class="newtap"><path class="tap" d="M166 288h28v14h14v30h-16v-14h-26z"/></g>
+<g class="water-fill"><circle class="drop" cx="200" cy="336" r="5"/><circle class="drop" cx="200" cy="336" r="5"/><circle class="drop" cx="200" cy="336" r="5"/></g>
+<!-- garden -->
+<path class="metal" d="M632 330h-30v26h14v-10h16z"/><g class="water-fill"><circle class="drop" cx="609" cy="362" r="5"/><circle class="drop" cx="609" cy="362" r="5"/><circle class="drop" cx="609" cy="362" r="5"/></g>
+<path class="leaf" d="M690 400v-46M690 372q-34 0-34-30 34 0 34 30zM690 362q34 0 34-30-34 0-34 30z"/>
+<g data-on="1 2 3 5 6"><text x="346" y="268">{{kitchen}}</text><text x="104" y="214">{{shower}}</text><text x="596" y="300">{{garden}}</text></g>
+<g data-on="1" class="tags"><rect x="216" y="312" width="78" height="40" rx="20"/><text x="255" y="341" text-anchor="middle">{{new}}</text></g>
+<g data-on="2" class="tags"><rect x="336" y="332" width="184" height="46" rx="23"/><text x="428" y="365" text-anchor="middle">{{shared}}</text></g>
+<g data-on="3" class="late"><use href="#ok" x="122" y="326"/><use href="#no" x="400" y="196"/></g>
+<g data-on="5" class="t1"><use href="#probe" transform="translate(180 286) scale(.8)"/><use href="#ok" x="122" y="326"/></g>
+<g data-on="5" class="t2"><use href="#probe" transform="translate(446 160) rotate(98) scale(.8)"/><use href="#no" x="400" y="196"/></g>
+<g data-on="5" class="t3"><use href="#probe" transform="translate(600 342) rotate(-90) scale(.8)"/><use href="#ok" x="568" y="392"/></g>
+</svg>
