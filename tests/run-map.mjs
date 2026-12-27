@@ -12,7 +12,7 @@ function claude(cwd, prompt, extra = []) {
   const args = ['-p', '--plugin-dir', shell ? `"${PLUGIN}"` : PLUGIN, '--output-format', 'json', '--permission-mode', 'manual',
     '--setting-sources', 'project', '--strict-mcp-config', '--max-budget-usd', '3', ...extra];
   return new Promise((done, stop) => {
-    const child = spawn('claude', args, { cwd, shell });
+    const child = spawn('claude', args, { cwd, shell, env: { ...process.env, CI: '1' } }); // CI: answer in the chat, open no page
     let out = '';
     let err = '';
     child.stdout.on('data', (d) => (out += d));

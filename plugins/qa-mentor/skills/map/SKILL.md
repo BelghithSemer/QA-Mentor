@@ -8,6 +8,7 @@ allowed-tools:
   - Edit(.qa-mentor/draft.json)
   - Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/detect-project.mjs")
   - Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/usecases.mjs" *)
+  - Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/review.mjs" open)
 ---
 
 # Map the use cases
@@ -36,6 +37,8 @@ If `supported` is false, tell the user the reason and stop. Do not map anything.
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/usecases.mjs" list
 ```
+
+If the user only wants to review or confirm the existing use cases, go to step 5 now. Do not read the app again.
 
 If there are use cases already, propose only what is missing. Do not propose rejected ones again.
 
@@ -92,13 +95,25 @@ The script removes the draft when it succeeds. If it reports an error, nothing w
 
 ## 5. Ask the user
 
-Show the use cases in your message, grouped by feature. For each: its ID, title and expected behaviour in one line. If there are more than 20, show whole features in parts and wait for an answer between parts.
+Open the review page with this command, run in the background (`run_in_background`), because it waits until the user has finished:
 
-Put use cases with a question only in a separate list called "Please check these", with the feature, your guess of the expected behaviour and the question. Say that these need their own answer: confirming a whole feature does not include them.
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/review.mjs" open
+```
 
-Say that these were guessed from the code. End by asking the user to confirm, correct or reject them, with a short example answer such as "Confirm all Booking. UC-004: the limit is 5. Reject UC-007." Then stop and wait.
+Then write a short message and stop:
 
-## 6. Save the answers
+- how many use cases there are for each feature, and how many have a question
+- that they were guessed from the code, so only the user can say what is right
+- that a page has opened where they can confirm, edit or reject each one, that every answer is saved at once, and that they press Finish at the end
+- the address of the page, in case it did not open
+- that they can also answer here in the chat
+
+Do not list the use cases in the chat, unless the script says that a page cannot be opened, or the user prefers the chat. Then show them grouped by feature, with ID, title and expected behaviour in one line each. If there are more than 20, show whole features in parts and wait for an answer between parts. Put use cases with a question in a separate list called "Please check these": confirming a whole feature does not include them. End with a short example answer such as "Confirm all Booking. UC-004: the limit is 5. Reject UC-007."
+
+When the review page is finished, the command ends and prints the totals and the use cases whose text the user changed. The answers are already saved. Look at the changed ones: if a title, a step or another use case now disagrees with the new text, show it and ask. Then finish with the totals, as at the end of step 6. If the user says they have finished but the command is still running, run `list`: it shows what is saved.
+
+## 6. Save answers given in the chat
 
 Use only what the user said in the conversation. Never confirm something they did not mention, and never answer for them.
 
