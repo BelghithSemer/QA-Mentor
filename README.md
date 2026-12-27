@@ -21,7 +21,7 @@ Open your project and run these one by one:
 
 | Command | What it does |
 | --- | --- |
-| `/qa-mentor:map` | Reads your code, lists the use cases, and asks you what each one should do |
+| `/qa-mentor:map` | Reads your code, lists the use cases, and opens a page where you confirm, edit or reject each one. `/qa-mentor:map review` opens only the page |
 | `/qa-mentor:test` | Writes and runs tests for the use cases you confirmed |
 | `/qa-mentor:dashboard` | Shows what works, what is broken and what is not tested |
 | `/qa-mentor:learn` | Opens a short animated lesson, with a bug from your own app when there is one |
