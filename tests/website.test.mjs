@@ -80,3 +80,11 @@ test('the numbers on the home page are true', () => {
   assert.ok(page.includes(`${lessons.length} short animated lessons`));
   assert.ok(page.includes(`course of ${lessons.length} animated lessons`));
 });
+
+test('a shared link has a picture of the right size, and the page leads to GitHub', () => {
+  const page = read('index.html');
+  assert.match(page, /property="og:image" content="https:\/\/[^"]+\/share\.png"/);
+  const png = readFileSync(new URL('share.png', dir));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+  assert.match(page, /<header>[^]*id="code" href="https:\/\/github\.com\/BelghithSemer\/QA-Mentor"[^]*<\/header>/);
+});

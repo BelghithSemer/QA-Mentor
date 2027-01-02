@@ -41,6 +41,9 @@ kbd { font: 500 .8rem Barlow, sans-serif; border: 1px solid var(--rule); border-
 #links { display: flex; gap: 4px; margin: 0 auto 0 18px; }
 #links a { padding: 10px 12px; border-radius: 8px; font-weight: 500; white-space: nowrap; }
 #links a:hover { background: var(--well); }
+#code { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 12px; border-radius: 8px; font-weight: 600; }
+#code:hover { background: var(--well); }
+header .octo { fill: currentColor; stroke: none; }
 .home #layout, .home #menu, body:not(.home) #home { display: none !important; }
 
 /* ---------- Home ---------- */
@@ -89,7 +92,7 @@ figcaption { color: var(--soft); font-size: .95rem; margin-top: 12px; }
 pre { margin: 10px 0 18px; background: #17171a; color: #fff; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font: .98rem/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; }
 code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; } p code { font-size: .92em; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px max(5vw, calc((100vw - 1240px) / 2)); }
-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.install p a, footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Course ---------- */
 #layout { display: grid; grid-template-columns: 288px minmax(0, 1fr) 384px; min-height: 0; }
@@ -227,7 +230,7 @@ svg .note text { font-size: 16px; }
   html, body { height: auto; }
   body { display: block; }
   header { padding: 10px 16px; }
-  #find { width: auto; flex: none; border-color: transparent; padding: 9px; color: inherit; } #find span, kbd { display: none; }
+  #find { width: auto; flex: none; border-color: transparent; padding: 9px; color: inherit; } #find span, kbd, #code span { display: none; }
   #layout, main { display: block; }
   #links { margin-left: auto; } #links a { padding-inline: 9px; }
   body:not(.home) #links { display: none; } body:not(.home) .brand { margin-right: auto; }
